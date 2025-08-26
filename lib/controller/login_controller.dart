@@ -19,7 +19,7 @@ class LoginController with ChangeNotifier {
     notifyListeners();
     final response = await ApiService.post(
       endpointUrl: "/login",
-      headers: {"Content-Type": "application/json"},
+      headers: ApiService.getheder(),
       postbody: {"email": email, "password": password},
     );
     if (response != null) {

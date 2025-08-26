@@ -14,7 +14,7 @@ class HomeController with ChangeNotifier {
     String token = await AppUtils.gettoken();
     final response = await ApiService.getData(
       endpointUrl: "/my-products/",
-      headers: {"Authorization": "Bearer $token"},
+      headers: ApiService.getheder(token: token),
     );
     if (response != null) {
       ProductsRespModel data = productsResModelFromJson(response);
@@ -22,5 +22,16 @@ class HomeController with ChangeNotifier {
     }
     isloding = false;
     notifyListeners();
+  }
+
+  Future<void> deletepd(String productid) async {
+    String token = await AppUtils.gettoken();
+    final response = ApiService.deleteData(
+      endpointUrl: "/product-delete/$productid/",
+      headers: ApiService.getheder(token: token),
+    );
+    if (response != null) {
+      fetchmyproduct();
+    }
   }
 }

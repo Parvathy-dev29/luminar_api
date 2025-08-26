@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:luminar_api/controller/add_productcontroller.dart';
 import 'package:luminar_api/controller/home_controller.dart';
+import 'package:luminar_api/model/add_product.dart';
 import 'package:provider/provider.dart';
 
 class AddProductScreen extends StatefulWidget {
   @override
   _AddProductScreenState createState() => _AddProductScreenState();
+  
 }
 
 class _AddProductScreenState extends State<AddProductScreen> {

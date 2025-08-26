@@ -22,10 +22,7 @@ class AddProductController with ChangeNotifier {
 
     final response = await ApiService.post(
       endpointUrl: "/product-create/",
-      headers: {
-        "Authorization": "Bearer $token",
-        "Content-Type": "application/json",
-      },
+      headers:ApiService.getheder(token: token),
       postbody: {
         "name": name,
         "description": description,
@@ -35,11 +32,31 @@ class AddProductController with ChangeNotifier {
       },
     );
 
-    if (response != null) {
-    ;
-    }
+    if (response != null) {}
 
     isLoading = false;
     notifyListeners();
+  }
+
+  Future<void> update({
+    required String productid,
+    String? name,
+    String? description,
+    int? price,
+    int? stock,
+    String? category,
+  }) async {
+    String token = await AppUtils.gettoken();
+    final response = await ApiService.putData(
+      endpointUrl: "/product-update/$productid/",
+     headers: ApiService.getheder(token: token),
+      postbody: {
+        "name": name,
+        "description": description,
+        "price": price,
+        "stock": stock,
+        "category": category,
+      },
+    );
   }
 }

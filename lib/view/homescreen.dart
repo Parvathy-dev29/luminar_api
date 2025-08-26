@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:luminar_api/app-utils/app_utils.dart';
+import 'package:luminar_api/controller/add_productcontroller.dart';
 import 'package:luminar_api/controller/home_controller.dart';
 import 'package:luminar_api/view/add_productscreen.dart/add_productscreen.dart';
 import 'package:luminar_api/view/login_screen/loginscreen.dart';
+import 'package:luminar_api/view/update_productscreen.dart';
 
 import 'package:provider/provider.dart';
 
@@ -144,6 +146,33 @@ class _HomePageState extends State<HomePage> {
                               fontSize: 13,
                               color: Colors.black54,
                             ),
+                          ),
+                          Row(
+                            spacing: 20,
+                            children: [
+                              IconButton(
+                                onPressed: () {
+                                  context.read<HomeController>().deletepd(
+                                    product.id.toString(),
+                                  );
+                                },
+                                icon: Icon(Icons.delete),
+                              ),
+                              IconButton(
+                                onPressed: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder:
+                                          (context) => UpdateProductScreen(
+                                            products: product,
+                                          ),
+                                    ),
+                                  );
+                                },
+                                icon: Icon(Icons.edit),
+                              ),
+                            ],
                           ),
                         ],
                       ),
